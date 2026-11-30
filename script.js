@@ -1,5 +1,5 @@
-const IMAGE_SCALE = 0.5;
-const SPEED = 3;
+const IMAGE_SCALE = 0.7;
+const SPEED = 200;
 
 const ctx = canvas.getContext('2d');
 
@@ -25,24 +25,16 @@ function loadImageOfTheDay() {
       return response.json();
     })
     .then((data) => {
+      data = data[0];
+      console.log(data);
       const image_title = document.getElementById('image-title');
       image_title.textContent = data.title;
-      const video = document.getElementById('video');
-      if (data.media_type === 'video') {
-        video.className = 'media';
-        canvas.className = 'hidden';
-        video.src = data.url;
-        video.onMediaReady
-      } else {
-        canvas.className = 'media';
-        video.className = 'hidden';
-        resizeCanvas();
-        const img = document.createElement('img');
-        img.src = data.url;
-        img.onload = () => {
-          media = img;
-          onMediaReady(img.width, img.height);
-        }
+      resizeCanvas();
+      const img = document.createElement('img');
+      img.src = data.hdurl;
+      img.onload = () => {
+        media = img;
+        onMediaReady(img.width, img.height);
       }
     })
     .catch((error) => {
@@ -87,14 +79,17 @@ media.onload = () => {
   resizeRect();
 };
 
-function loop() {
+let lastTime = 0;
+function loop(time) {
+  const dt = (time - lastTime) / 1000.0;
+  lastTime = time;
   if (!isLoaded) {
     requestAnimationFrame(loop);
     return;
   }
 
-  rect.x += dir.x * SPEED;
-  rect.y += dir.y * SPEED;
+  rect.x += dir.x * SPEED * dt;
+  rect.y += dir.y * SPEED * dt;
   if (rect.x < 0 && dir.x < 0 || rect.x + rect.w > canvas.width && dir.x > 0)
       dir.x *= -1;
   if (rect.y < 0 && dir.y < 0 || rect.y + rect.h > canvas.height && dir.y > 0)

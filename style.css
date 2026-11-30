@@ -46,10 +46,6 @@ a:hover {
   box-sizing: border-box;
 }
 
-.hidden {
-  display: none !important;
-}
-
 #profile-links {
   font-size: 18pt;
 }

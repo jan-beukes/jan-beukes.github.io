@@ -24,7 +24,7 @@ jobs:
           --retry 5 \
           --retry-delay 2 \
           --retry-all-errors \
-          "https://api.nasa.gov/planetary/apod?api_key=${NASA_API_KEY}" \
+          "https://science.nasa.gov/wp-json/wp/v2/apod-basic/?per_page=1?api_key=${NASA_API_KEY}" \
           -o nasa.json
 
       - name: Commit and Push as Bot
